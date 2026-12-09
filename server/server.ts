@@ -8,6 +8,7 @@ import {
   authMiddleware,
   uploadsImageMiddleware,
   uploadsVideoMiddleware,
+  uploadToStorage,
 } from './lib/index.js';
 import argon2 from 'argon2';
 import jwt from 'jsonwebtoken';
@@ -43,7 +44,8 @@ const reactStaticDir = new URL('../client/dist', import.meta.url).pathname;
 const uploadsStaticDir = new URL('public', import.meta.url).pathname;
 
 app.use(express.static(reactStaticDir));
-// Static directory for file uploads server/public/
+// Static directory for the demo seed files in server/public/
+// (new uploads go to object storage, see lib/object-storage.ts)
 app.use(express.static(uploadsStaticDir));
 app.use(express.json());
 
@@ -252,7 +254,7 @@ app.post(
       let { caption } = req.body as Partial<Image>;
       validateBody(caption, 'caption');
       if (!caption) caption = '';
-      const imageUrl = `/images/${req.file.filename}`;
+      const imageUrl = await uploadToStorage(req.file, 'images');
       const sql = `insert into "ImageMemories" ("userId", "familyId", "imageUrl", "caption")
                   values($1, $2, $3, $4)
                   returning *;
@@ -282,7 +284,9 @@ app.put(
       let { caption } = req.body as Partial<Image>;
       validateBody(caption, 'caption');
       if (!caption) caption = '';
-      const imageUrl = `/images/${req.file?.filename}`;
+      if (!req.file)
+        throw new ClientError(400, 'No file provided in the request.');
+      const imageUrl = await uploadToStorage(req.file, 'images');
       const sql = `update "ImageMemories"
                   set "userId" = $1, "familyId" = $2, "imageUrl" = $3, "caption" = $4
                   where "imageId" = $5
@@ -703,7 +707,7 @@ app.post(
       let { caption } = req.body as Partial<Video>;
       validateBody(caption, 'caption');
       if (!caption) caption = '';
-      const videoUrl = `/videos/${req.file.filename}`;
+      const videoUrl = await uploadToStorage(req.file, 'videos');
       const sql = `insert into "VideoMemories" ("userId", "familyId", "videoUrl", "caption")
                   values($1, $2, $3, $4)
                   returning *;
@@ -733,7 +737,9 @@ app.put(
       let { caption } = req.body as Partial<Video>;
       validateBody(caption, 'caption');
       if (!caption) caption = '';
-      const videoUrl = `/videos/${req.file?.filename}`;
+      if (!req.file)
+        throw new ClientError(400, 'No file provided in the request.');
+      const videoUrl = await uploadToStorage(req.file, 'videos');
       const sql = `update "VideoMemories"
                   set "userId" = $1, "familyId" = $2, "videoUrl" = $3, "caption" = $4
                   where "videoId" = $5
