@@ -21,12 +21,12 @@ Explore MemorEase and begin preserving your family's legacy in just a few steps!
 
 #### 2️⃣ Navigate to the Family Dashboard
 
-- From the user icon, navigate to the **Smith** family dashboard.
+- Signing in as Guest takes you straight to the **Smith** family dashboard.
 - Select the image, video, story or recipe memory tile
 
 #### 3️⃣ Capture & Preserve Memories
 
-- Click Add a New Memory to create a image, video, story or recipe memory.
+- Click Add a New Memory to create an image, video, story or recipe memory.
 - Upload photos or videos, add a description, and save cherished moments.
 
 #### 4️⃣ Engage with Family Stories
@@ -79,6 +79,8 @@ Explore MemorEase and begin preserving your family's legacy in just a few steps!
 - [![Express.js][express-img]](https://expressjs.com/)
 - [![PostgreSQL][postgres-img]](https://www.postgresql.org/)
 - [![TypeScript][typescript-img]](https://www.typescriptlang.org/)
+- [![Neon][neon-img]](https://neon.com/) – PostgreSQL database and file storage
+- [![Render][render-img]](https://render.com/) – Hosting
 
 <!-- Image References -->
 
@@ -87,6 +89,8 @@ Explore MemorEase and begin preserving your family's legacy in just a few steps!
 [express-img]: https://img.shields.io/badge/Express.js-444?style=for-the-badge&logo=express&logoColor=white
 [postgres-img]: https://img.shields.io/badge/PostgreSQL-336791?style=for-the-badge&logo=postgresql&logoColor=white
 [typescript-img]: https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white
+[neon-img]: https://img.shields.io/badge/Neon-111?style=for-the-badge
+[render-img]: https://img.shields.io/badge/Render-000?style=for-the-badge&logo=render&logoColor=white
 
 &nbsp;
 
@@ -98,6 +102,7 @@ Explore MemorEase and begin preserving your family's legacy in just a few steps!
 - `argon2` – Secure password hashing
 - `jsonwebtoken` – Authentication using JWT
 - `multer` – Middleware for handling file uploads
+- `@aws-sdk/client-s3` – Saves uploaded photos and videos to Neon Object Storage (S3-compatible)
 - `dotenv` – Environment variable management
 
 ### Frontend
@@ -127,8 +132,18 @@ npm install
 
 ### Set up the database:
 
-- Ensure PostgreSQL is installed and running.
-- Create a .env file and configure database credentials.
+- Create a free [Neon](https://neon.com/) project. The server connects to the database over SSL, which a default local PostgreSQL install usually doesn't support.
+- `npm install` creates `server/.env` from `server/.env.example`. Open it and fill in your own values:
+  - `DATABASE_URL` – your Neon connection string. Wrap it in single quotes, because it can contain `&`.
+  - `TOKEN_SECRET` – any long random string.
+  - `AWS_ENDPOINT_URL_S3`, `AWS_REGION`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` and `STORAGE_BUCKET` – your Neon Object Storage details, using a public-read bucket. Photo and video uploads won't work without these.
+- Load the tables and the Smith family demo data (requires the `psql` command-line tool):
+
+```
+npm run db:import
+```
+
+> **Warning:** `db:import` erases everything in the database before loading the demo data. Only run it on a new database or one you want to reset.
 
 ### Run the development server:
 
@@ -149,6 +164,6 @@ npm run dev
 ## 📩 Contact
 
 • Email: ruqaiyaelectricwala@gmail.com &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-• [LinkedIn](https://www.linkedin.com/in/ruqaiya-electricwala")
+• [LinkedIn](https://www.linkedin.com/in/ruqaiya-electricwala)
 
 &nbsp;
