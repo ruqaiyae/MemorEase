@@ -21,6 +21,8 @@ export function MemoryTile({
         <img
           src={src}
           alt={alt}
+          width={1024}
+          height={1018}
           className="w-[90%] md:w-[80%]"
           onClick={onSelect}
           style={{ cursor }}

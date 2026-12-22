@@ -15,10 +15,10 @@ export function LandingPage() {
   const navigate = useNavigate();
 
   const fadeInAnimation = {
-    initial: { opacity: 0, y: 150 },
+    initial: { opacity: 0, y: 40 },
     whileInView: { opacity: 1, y: 0 },
-    transition: { duration: 1.5, ease: 'easeInOut' },
-    viewport: { once: true },
+    transition: { duration: 0.8, ease: 'easeOut' },
+    viewport: { once: true, amount: 0.25 },
   };
 
   return (
